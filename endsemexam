@@ -1,0 +1,35 @@
+# Start from main branch
+git checkout main
+git pull
+
+# Create branch for Course Registration
+git checkout -b feature-course
+# (implement course registration feature here)
+git add .
+git commit -m "Added Course Registration feature"
+git push origin feature-course
+
+# Create branch for Event Calendar
+git checkout main
+git checkout -b feature-event
+# (implement event calendar feature here)
+git add .
+git commit -m "Added Event Calendar feature"
+git push origin feature-event
+
+# Merge Course feature into main
+git checkout main
+git merge feature-course
+
+# Merge Event feature into main (may cause conflicts)
+git merge feature-event
+
+# Resolve conflicts manually in files:
+# Remove <<<<<<<, =======, >>>>>>>
+# Keep the correct combined code
+
+git add .
+git commit -m "Resolved merge conflicts and merged feature-event"
+
+# Final push to main
+git push origin main
